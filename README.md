@@ -2,7 +2,9 @@
 
 > A personal interactive profile built around a calm **Deep Ocean** aesthetic, combining developer identity, projects, education, technology, and music into one immersive digital space.
 
-## ✦ About
+---
+
+## Overview
 
 **KisuProfile** is an interactive personal website created as a digital representation of **Pukan**.
 
@@ -10,43 +12,43 @@ Instead of being a traditional portfolio, the website is designed as a small per
 
 The interface combines personal information with interactive elements such as animated backgrounds, project browsing, technology showcases, and an integrated Spotify player.
 
-> **A personal digital space floating above a dark ocean.**
+> A personal digital space floating above a dark ocean.
 
 ---
 
-## ✦ Features
+## Features
 
 ### Profile
 
-* Personal introduction
-* Profile image
-* Developer role
-* Location
-* Personal interests
-* Social links
-* GitHub
-* Discord
-* Instagram
-* Email
+- Personal introduction
+- Profile image
+- Developer role
+- Location
+- Personal interests
+- Social links:
+  - GitHub
+  - Discord
+  - Instagram
+  - Email
 
 ### Education
 
 Showcases academic background and achievements, including:
 
-* Science & Mathematics education
-* SCIUS program
-* POSN Computer Olympiad experience
-* Research and competitive programming background
+- Science & Mathematics education
+- SCIUS program
+- POSN Computer Olympiad experience
+- Research and competitive programming background
 
 ### Tech Stack
 
 Interactive technology showcase featuring:
 
-* Categorized technologies
-* Technology icons
-* Animated infinite marquee
-* Motion-based interactions
-* Responsive layout
+- Categorized technologies
+- Technology icons
+- Animated infinite marquee
+- Motion-based interactions
+- Responsive layout
 
 ### GitHub Projects
 
@@ -54,13 +56,13 @@ Projects are fetched dynamically from the GitHub API.
 
 The project section:
 
-* Fetches repositories from `PUKAN223`
-* Displays recently updated repositories
-* Shows repository name
-* Shows description
-* Detects primary programming language
-* Links directly to GitHub
-* Opens project details through an interactive sheet
+- Fetches repositories from `PUKAN223`
+- Displays recently updated repositories
+- Shows repository name
+- Shows description
+- Detects primary programming language
+- Links directly to GitHub
+- Opens project details through an interactive sheet
 
 ### Spotify Integration
 
@@ -68,22 +70,22 @@ KisuProfile includes an interactive Spotify player.
 
 Features include:
 
-* Currently playing track
-* Album artwork
-* Playback progress
-* Play / Pause
-* Previous track
-* Next track
-* Queue tracks
-* Search Spotify tracks
-* Bottom-sheet music interface
-* Automatic currently-playing updates
+- Currently playing track
+- Album artwork
+- Playback progress
+- Play / Pause
+- Previous track
+- Next track
+- Queue tracks
+- Search Spotify tracks
+- Bottom-sheet music interface
+- Automatic currently-playing updates
 
 Spotify state is synchronized through the application's API routes.
 
 ---
 
-## ✦ Design
+## Design
 
 The visual direction is based on:
 
@@ -91,121 +93,121 @@ The visual direction is based on:
 
 The interface uses:
 
-* Dark blue backgrounds
-* Glassmorphism surfaces
-* Soft borders
-* Atmospheric lighting
-* Animated waves
-* Ambient particles
-* Subtle motion
-* Minimal typography
-* Responsive layouts
+- Dark blue backgrounds
+- Glassmorphism surfaces
+- Soft borders
+- Atmospheric lighting
+- Animated waves
+- Ambient particles
+- Subtle motion
+- Minimal typography
+- Responsive layouts
 
 The goal is to create an interface that feels more like a **personal digital environment** than a conventional portfolio.
 
 ---
 
-## ✦ Tech Stack
+## Tech Stack
 
-| Technology          | Purpose                   |
-| ------------------- | ------------------------- |
-| **Next.js 16**      | React framework           |
-| **React 19**        | UI                        |
-| **TypeScript**      | Type safety               |
-| **Framer Motion**   | Animations & interactions |
-| **Tailwind CSS 4**  | Styling                   |
-| **shadcn/ui**       | UI primitives             |
-| **Lucide React**    | Icons                     |
-| **Iconify**         | Technology icons          |
-| **SWR**             | Client-side data fetching |
-| **Spotify Web API** | Music integration         |
-| **GitHub API**      | Project data              |
-| **Biome**           | Formatting & linting      |
+| Technology | Purpose |
+| ---------- | ------- |
+| Next.js 16 | React framework |
+| React 19 | UI |
+| TypeScript | Type safety |
+| Framer Motion | Animations & interactions |
+| Tailwind CSS 4 | Styling |
+| shadcn/ui | UI primitives |
+| Lucide React | Interface icons |
+| Iconify | Technology icons |
+| SWR | Client-side data fetching |
+| Spotify Web API | Music integration |
+| GitHub API | Project data |
+| Biome | Formatting & linting |
 
 ---
 
-## ✦ Architecture
+## Architecture
 
 ```text
 KisuProfile
-│
-├── Profile
-│   ├── Profile Hero
-│   ├── Status
-│   ├── Education
-│   └── Tech Stack
-│
-├── Projects
-│   ├── GitHub API
-│   ├── Project Cards
-│   └── Project Detail Sheet
-│
-├── Music
-│   ├── Now Playing
-│   ├── Spotify Player
-│   ├── Track Search
-│   └── Playback Controls
-│
-├── Ocean Environment
-│   ├── Ocean Background
-│   ├── Wave Layers
-│   ├── Ambient Particles
-│   └── Interactive Effects
-│
-└── UI
-    ├── Glass Panels
-    ├── Sheets
-    ├── Navigation
-    └── Motion Components
+|
+|-- Profile
+|   |-- Profile Hero
+|   |-- Status
+|   |-- Education
+|   +-- Tech Stack
+|
+|-- Projects
+|   |-- GitHub API
+|   |-- Project Cards
+|   +-- Project Detail Sheet
+|
+|-- Music
+|   |-- Now Playing
+|   |-- Spotify Player
+|   |-- Track Search
+|   +-- Playback Controls
+|
+|-- Ocean Environment
+|   |-- Ocean Background
+|   |-- Wave Layers
+|   |-- Ambient Particles
+|   +-- Interactive Effects
+|
++-- UI
+    |-- Glass Panels
+    |-- Sheets
+    |-- Navigation
+    +-- Motion Components
 ```
 
 ---
 
-## ✦ Project Structure
+## Project Structure
 
 ```text
 src/
-├── app/
-│   ├── api/
-│   │   └── spotify/
-│   │       ├── now-playing/
-│   │       ├── player/
-│   │       └── search/
-│   │
-│   ├── design/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-│
-├── components/
-│   ├── decorations/
-│   ├── interaction/
-│   ├── layout/
-│   ├── music/
-│   ├── ocean/
-│   ├── profile/
-│   ├── projects/
-│   └── ui/
-│
-├── data/
-│   ├── education.ts
-│   ├── music.ts
-│   ├── profile.ts
-│   └── techstack.ts
-│
-└── hooks/
-    └── useSpotify.ts
+|-- app/
+|   |-- api/
+|   |   +-- spotify/
+|   |       |-- now-playing/
+|   |       |-- player/
+|   |       +-- search/
+|   |
+|   |-- design/
+|   |-- globals.css
+|   |-- layout.tsx
+|   +-- page.tsx
+|
+|-- components/
+|   |-- decorations/
+|   |-- interaction/
+|   |-- layout/
+|   |-- music/
+|   |-- ocean/
+|   |-- profile/
+|   |-- projects/
+|   +-- ui/
+|
+|-- data/
+|   |-- education.ts
+|   |-- music.ts
+|   |-- profile.ts
+|   +-- techstack.ts
+|
++-- hooks/
+    +-- useSpotify.ts
 ```
 
 ---
 
-## ✦ Getting Started
+## Getting Started
 
 ### Requirements
 
-* Node.js
-* npm / pnpm / yarn / Bun
-* Spotify Developer application if Spotify integration is enabled
+- Node.js
+- npm / pnpm / yarn / Bun
+- Spotify Developer application if Spotify integration is enabled
 
 ### Installation
 
@@ -238,81 +240,54 @@ http://localhost:3000
 
 ---
 
-## ✦ Environment Variables
+## Environment Variables
 
 Spotify integration requires Spotify API credentials.
 
-Create:
+Create the following file:
 
 ```text
 .env.local
 ```
 
-and configure the required Spotify credentials used by the application.
+Configure the required Spotify credentials used by the application.
 
 > Do not commit your Spotify client secret or access tokens to Git.
 
 ---
 
-## ✦ Scripts
+## Scripts
 
-### Development
-
-```bash
-npm run dev
-```
-
-### Production Build
-
-```bash
-npm run build
-```
-
-### Production Server
-
-```bash
-npm run start
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
-### Format
-
-```bash
-npm run format
-```
+| Command | Purpose |
+| ------- | ------- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run linting |
+| `npm run format` | Format the codebase |
 
 ---
 
-## ✦ Responsive Design
+## Responsive Design
 
 KisuProfile is designed with a **mobile-first** approach.
 
 Supported layouts include:
 
-```text
-Mobile
-360px+
-375px
-390px
-430px
-
-Tablet
-768px+
-
-Desktop
-1024px+
-```
+| Device | Width |
+| ------ | ----- |
+| Mobile | 360px+ |
+| Mobile | 375px |
+| Mobile | 390px |
+| Mobile | 430px |
+| Tablet | 768px+ |
+| Desktop | 1024px+ |
 
 The interface adapts its navigation, sheets, spacing, and content layout depending on screen size.
 
 ---
 
-## ✦ Motion & Accessibility
+## Motion & Accessibility
 
 Animations are an important part of the visual identity, but the project also considers users who prefer reduced motion.
 
@@ -326,9 +301,9 @@ When reduced motion is enabled, unnecessary animations and transitions are reduc
 
 ---
 
-## ✦ Data Sources
+## Data Sources
 
-KisuProfile currently uses external services for dynamic content:
+KisuProfile currently uses external services for dynamic content.
 
 ### GitHub
 
@@ -338,20 +313,20 @@ Repository information is retrieved from the GitHub API for the project showcase
 
 Spotify is used for:
 
-* Currently playing information
-* Track search
-* Playback control
-* Queue management
+- Currently playing information
+- Track search
+- Playback control
+- Queue management
 
 Personal profile, education, technology, and fallback music data are maintained locally in the project.
 
 ---
 
-## ✦ Philosophy
+## Philosophy
 
 KisuProfile isn't intended to be just a page that says:
 
-> "Here are my skills and projects."
+> Here are my skills and projects.
 
 It's designed to communicate personality through the interface itself.
 
@@ -361,16 +336,16 @@ Every interaction is intentionally subtle — the goal is to make the website fe
 
 ---
 
-## ✦ Author
+## Author
 
 **Pukan**
 
 Developer & Builder
 
-* GitHub: https://github.com/PUKAN223
-* Discord: `kisux3`
-* Instagram: `@kisu._.pxkxn`
-* Email: `pukan221bill@gmail.com`
+- GitHub: [PUKAN223](https://github.com/PUKAN223)
+- Discord: `kisux3`
+- Instagram: [@kisu._.pxkxn](https://www.instagram.com/kisu._.pxkxn/)
+- Email: [pukan221bill@gmail.com](mailto:pukan221bill@gmail.com)
 
 ---
 
