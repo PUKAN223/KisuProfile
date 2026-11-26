@@ -68,6 +68,8 @@ export function MusicSheet({ open, onOpenChange, player }: MusicSheetProps) {
           height: "min(760px, 94svh)",
           background: DS.bg,
           borderTop: b,
+          borderTopLeftRadius: 24,
+          borderTopRightRadius: 24,
           outline: "none",
         }}
       >

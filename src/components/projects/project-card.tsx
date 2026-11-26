@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { DS, b } from "@/lib/ds";
 import { ArrowUpRight } from "lucide-react";
+import { b, DS } from "@/lib/ds";
 
 interface Project {
   id: string;
@@ -13,15 +13,6 @@ interface Project {
   link: string;
 }
 
-// Deterministic tilt + offset per card index
-const CARD_STYLES = [
-  { rotate: -2.2, x: 6, originY: "top" },
-  { rotate: 1.8, x: -10, originY: "bottom" },
-  { rotate: -1.2, x: 4, originY: "top" },
-  { rotate: 2.5, x: -6, originY: "bottom" },
-  { rotate: -0.8, x: 8, originY: "top" },
-];
-
 export function ProjectCard({
   project,
   index,
@@ -31,68 +22,174 @@ export function ProjectCard({
   index: number;
   onClick: () => void;
 }) {
-  const tilt = CARD_STYLES[index % CARD_STYLES.length];
-
   return (
     <motion.div
       className="group"
-      initial={{ opacity: 0, y: 24, rotate: tilt.rotate * 1.8 }}
-      animate={{ opacity: 1, y: 0, rotate: tilt.rotate }}
-      transition={{ duration: 0.5, delay: index * 0.08, type: "spring", stiffness: 160, damping: 20 }}
-      whileHover={{ rotate: 0, y: -6, transition: { duration: 0.22 } }}
-      whileTap={{ scale: 0.97 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.4,
+        delay: index * 0.06,
+      }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileTap={{ scale: 0.985 }}
       style={{
-        translateX: tilt.x,
-        transformOrigin: `50% ${tilt.originY === "top" ? "0%" : "100%"}`,
         cursor: "pointer",
         position: "relative",
         zIndex: 1,
+        height: "100%",
       }}
       onClick={onClick}
     >
       <div
-        className="transition-all duration-300 bg-[#121212]/85 group-hover:bg-[#1e1e1e]/90 border border-white/10 group-hover:border-white/30 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] backdrop-blur-md"
         style={{
-          padding: "20px 20px 18px",
+          height: "100%",
+          padding: "20px 22px",
+          borderRadius: 18,
+          background: DS.surf,
+          border: b,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          gap: 16,
+          transition: "border-color 0.2s, background 0.2s",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = DS.border2;
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = DS.border;
         }}
       >
-        {/* Top row */}
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
-          <h3 style={{
-            fontFamily: DS.font, fontSize: 13, fontWeight: 600,
-            color: DS.text, margin: 0, lineHeight: 1.3,
-          }}>
-            {project.title}
-          </h3>
-          <ArrowUpRight
-            size={14}
-            className="transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-            style={{ color: DS.text3, flexShrink: 0, marginLeft: 12, marginTop: 1 }}
-          />
-        </div>
-
-        {/* Description */}
-        <p style={{
-          fontFamily: DS.font, fontSize: 10, color: DS.text2,
-          margin: "0 0 14px", lineHeight: 1.75,
-        }}>
-          {project.description}
-        </p>
-
-        {/* Tech chips */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-          {project.technologies.map((t) => (
+        <div>
+          {/* Top metadata row */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 12,
+            }}
+          >
             <span
-              key={t}
               style={{
-                fontFamily: DS.font, fontSize: 8,
-                color: DS.text3, border: b,
-                padding: "3px 9px", letterSpacing: "0.05em",
+                fontFamily: DS.dot,
+                fontSize: 10,
+                color: DS.text3,
+                letterSpacing: "0.08em",
               }}
             >
-              {t}
+              PRJ · {String(index + 1).padStart(2, "0")}
             </span>
-          ))}
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                fontFamily: DS.mono,
+                fontSize: 10,
+                color: DS.text2,
+              }}
+            >
+              <span
+                style={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: "50%",
+                  background: DS.red,
+                }}
+              />
+              {project.status}
+            </span>
+          </div>
+
+          {/* Title + Arrow pill */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "space-between",
+              gap: 12,
+              marginBottom: 8,
+            }}
+          >
+            <h3
+              style={{
+                fontFamily: DS.font,
+                fontSize: 16,
+                fontWeight: 600,
+                color: DS.text,
+                margin: 0,
+                lineHeight: 1.3,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              {project.title}
+            </h3>
+            <div
+              style={{
+                width: 26,
+                height: 26,
+                borderRadius: "50%",
+                background: DS.surf2,
+                border: b,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <ArrowUpRight
+                size={13}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                style={{ color: DS.text2 }}
+              />
+            </div>
+          </div>
+
+          {/* Description */}
+          <p
+            style={{
+              fontFamily: DS.font,
+              fontSize: 13,
+              color: DS.text2,
+              margin: 0,
+              lineHeight: 1.65,
+            }}
+          >
+            {project.description}
+          </p>
+        </div>
+
+        {/* Bottom dotted divider + Tech chips */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div
+            style={{
+              width: "100%",
+              height: 1,
+              backgroundImage: `radial-gradient(circle, ${DS.border2} 1px, transparent 1px)`,
+              backgroundSize: "6px 1px",
+              backgroundRepeat: "repeat-x",
+            }}
+          />
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {project.technologies.map((t) => (
+              <span
+                key={t}
+                style={{
+                  fontFamily: DS.mono,
+                  fontSize: 10,
+                  color: DS.text2,
+                  background: DS.bgElevated,
+                  border: b,
+                  borderRadius: 999,
+                  padding: "3px 10px",
+                }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>

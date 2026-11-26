@@ -5,6 +5,7 @@ import useSWR from "swr";
 
 export type SpotifyTrack = {
   isPlaying: boolean;
+  isRecent?: boolean;
   title: string;
   artist: string;
   album: string;
@@ -29,10 +30,16 @@ export function useSpotify(): {
   prev: () => Promise<void>;
   queue: (uri: string) => Promise<void>;
 } {
-  // Poll currently playing every 2 seconds
-  const { data, mutate } = useSWR<SpotifyTrack>("/api/spotify/now-playing", fetcher, {
-    refreshInterval: 2000,
-  });
+  // Poll currently playing every 5 seconds with deduping & tab-focus awareness
+  const { data, mutate } = useSWR<SpotifyTrack>(
+    "/api/spotify/now-playing",
+    fetcher,
+    {
+      refreshInterval: 5000,
+      revalidateOnFocus: false,
+      dedupingInterval: 3000,
+    },
+  );
 
   // Local state to smooth out progress bar between polls
   const [localProgress, setLocalProgress] = useState(0);

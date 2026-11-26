@@ -8,7 +8,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <OceanBackground />
       <Navbar />
-      <main className="relative z-10 max-w-2xl mx-auto w-full" style={{ paddingTop: 80, paddingBottom: 56, overflowX: "hidden" }}>
+      <main
+        className="relative z-10 max-w-5xl mx-auto w-full px-5 sm:px-8 pt-10 md:pt-28 pb-32 md:pb-20"
+        style={{ overflowX: "hidden" }}
+      >
         {children}
       </main>
     </>

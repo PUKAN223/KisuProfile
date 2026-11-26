@@ -1,162 +1,269 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { GitBranch, MessageCircle, Camera, Link2, Mail, MapPin } from "lucide-react";
-import { DS, b } from "@/lib/ds";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
+import { DS } from "@/lib/ds";
 
-const SOCIALS = [
-  { icon: GitBranch,     label: "GitHub",    href: profile.socials.github    },
-  { icon: MessageCircle, label: "Discord",   href: profile.socials.discord   },
-  { icon: Camera,        label: "Instagram", href: profile.socials.instagram },
-  { icon: Mail,          label: "Email",     href: profile.socials.email     },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
+const LETTERS = profile.name.toUpperCase().split("");
 
 export function ProfileHero() {
+  const ref = useRef<HTMLElement>(null);
+  const [time, setTime] = useState("");
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  // Spring-damped scroll progress so fast scrolling still plays out smoothly
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 70,
+    damping: 22,
+    restDelta: 0.001,
+  });
+
+  // Parallax: Headphone in the back rises & tilts right; Foreground font glides down
+  const hpY = useTransform(smoothScroll, [0, 1], [-18, -110]);
+  const hpRotate = useTransform(smoothScroll, [0, 1], [14, 24]);
+  const hpScale = useTransform(smoothScroll, [0, 1], [1, 0.92]);
+  const nameY = useTransform(smoothScroll, [0, 1], [0, 88]);
+  const fade = useTransform(smoothScroll, [0, 0.82], [1, 0]);
+
+  useEffect(() => {
+    const tick = () => {
+      const n = new Date();
+      setTime(
+        `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`,
+      );
+    };
+    tick();
+    const t = setInterval(tick, 15000);
+    return () => clearInterval(t);
+  }, []);
+
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7 }}
-      style={{ padding: "56px 24px 48px" }}
+    <section
+      ref={ref}
+      id="home"
+      className="min-h-[calc(100svh-104px)] md:min-h-[calc(100svh-136px)]"
+      style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        paddingBottom: 16,
+      }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 24, marginBottom: 32 }}>
-        {/* Tilted profile photo */}
-        <motion.div
-          initial={{ opacity: 0, rotate: -6, scale: 0.9 }}
-          animate={{ opacity: 1, rotate: -2.5, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.05, type: "spring", stiffness: 140, damping: 18 }}
-          whileHover={{ rotate: 0, y: -4, transition: { duration: 0.2 } }}
-          style={{
-            width: 100, height: 100,
-            border: `1px solid ${DS.border2}`,
-            overflow: "hidden",
-            cursor: "default",
-            transformOrigin: "bottom left",
-            flexShrink: 0,
-          }}
-        >
-          <img
-            src={profile.avatarUrl}
-            alt={profile.name}
-            style={{ 
-              width: "100%", height: "100%", objectFit: "cover", 
-              display: "block", pointerEvents: "none",
-              filter: "grayscale(0.85) contrast(1.1) brightness(0.9)"
-            }}
-          />
-        </motion.div>
-
-        <div>
-          {/* Role */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            style={{ fontFamily: DS.font, fontSize: 9, color: DS.text3, letterSpacing: "0.14em", margin: "0 0 10px" }}
-          >
-            {profile.role.toUpperCase()}
-          </motion.p>
-
-          {/* Big display name */}
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14 }}
-            style={{
-              fontFamily: DS.font,
-              fontSize: "clamp(28px, 8vw, 44px)",
-              fontWeight: 700,
-              color: DS.text,
-              letterSpacing: "-0.04em",
-              lineHeight: 1.1,
-              margin: 0,
-            }}
-          >
-            Hi,<br />I'm Pukan.
-          </motion.h1>
-        </div>
-      </div>
-
-      {/* Location */}
+      {/* Top Meta Bar */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.18 }}
-        style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 28 }}
+        transition={{ duration: 0.7, delay: 0.1 }}
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          fontFamily: DS.mono,
+          fontSize: 11,
+          color: DS.text3,
+          letterSpacing: "0.02em",
+        }}
       >
-        <MapPin size={10} style={{ color: DS.text3 }} />
-        <span style={{ fontFamily: DS.font, fontSize: 9, color: DS.text3, letterSpacing: "0.06em" }}>
-          {profile.location}
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <span
+            style={{
+              width: 6,
+              height: 6,
+              borderRadius: "50%",
+              background: DS.red,
+            }}
+          />
+          Portfolio ’26
+        </span>
+        <span>
+          Thailand{time && <span style={{ color: DS.text2 }}> · {time}</span>}
         </span>
       </motion.div>
 
-      {/* Description — with line breaks */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.22 }}
+      {/* Center Stage: Clean Tilted Headphone (1) peeking BEHIND pure PUKAN typography */}
+      <div
         style={{
-          fontFamily: DS.font, fontSize: 12, color: DS.text2,
-          lineHeight: 2.1, margin: "0 0 32px", maxWidth: 280,
-          whiteSpace: "pre-line",
+          position: "relative",
+          flex: 1,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          margin: "20px 0",
         }}
       >
-        {profile.description}
-      </motion.p>
+        {/* BACK LAYER (zIndex 1): Clean Nothing Headphone (1) — No circle, no glow */}
+        <motion.div
+          style={{
+            y: hpY,
+            rotate: hpRotate,
+            scale: hpScale,
+            position: "relative",
+            zIndex: 1,
+            width: "min(74vw, 380px)",
+            aspectRatio: "1",
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.88, y: 36, rotate: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+            transition={{ duration: 1.1, delay: 0.18, ease }}
+            style={{ width: "100%", height: "100%", willChange: "transform" }}
+          >
+            <motion.img
+              src="/headphone.png"
+              alt="Nothing Headphone (1)"
+              width={400}
+              height={400}
+              fetchPriority="high"
+              decoding="async"
+              animate={{ y: [0, -8, 0] }}
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                filter: "drop-shadow(0 28px 40px rgba(0,0,0,0.65))",
+                pointerEvents: "none",
+                userSelect: "none",
+                willChange: "transform",
+              }}
+            />
+          </motion.div>
+        </motion.div>
 
-      {/* Interest tags */}
+        {/* FRONT LAYER (zIndex 2): Pure PUKAN typography — no trailing dot */}
+        <motion.h1
+          aria-label={profile.name}
+          style={{
+            y: nameY,
+            opacity: fade,
+            position: "absolute",
+            top: "54%",
+            left: 0,
+            right: 0,
+            translateY: "-50%",
+            margin: 0,
+            textAlign: "center",
+            whiteSpace: "nowrap",
+            fontFamily: DS.dot,
+            fontWeight: 400,
+            fontSize: "clamp(84px, 24.5vw, 244px)",
+            lineHeight: 0.95,
+            letterSpacing: "0.02em",
+            color: DS.text,
+            textShadow: "0 14px 36px rgba(0, 0, 0, 0.82)",
+            zIndex: 2,
+            pointerEvents: "none",
+          }}
+        >
+          {LETTERS.map((ch, i) => (
+            <motion.span
+              key={`${ch}-${i}`}
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 + i * 0.065, ease }}
+              style={{ display: "inline-block" }}
+            >
+              {ch}
+            </motion.span>
+          ))}
+        </motion.h1>
+      </div>
+
+      {/* Bottom Tagline & Scroll Indicator */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.27 }}
-        style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 44 }}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.85, ease }}
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          gap: 24,
+        }}
       >
-        {profile.interests.map((tag) => (
+        <p
+          style={{
+            fontFamily: DS.font,
+            fontSize: "clamp(15.5px, 4vw, 18.5px)",
+            lineHeight: 1.45,
+            letterSpacing: "-0.015em",
+            color: DS.text,
+            margin: 0,
+            maxWidth: 320,
+          }}
+        >
+          Developer &amp; builder
+          <br />
+          <span style={{ color: DS.text2 }}>
+            drawn to the art &amp; beauty of software
+          </span>
+        </p>
+
+        <div
+          aria-hidden="true"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 8,
+            flexShrink: 0,
+          }}
+        >
           <span
-            key={tag}
             style={{
-              fontFamily: DS.font, fontSize: 8,
-              color: DS.text3, border: b,
-              padding: "5px 12px", letterSpacing: "0.06em",
+              fontFamily: DS.mono,
+              fontSize: 10,
+              color: DS.text3,
+              letterSpacing: "0.12em",
             }}
           >
-            {tag}
+            SCROLL
           </span>
-        ))}
-      </motion.div>
-
-      {/* Social links */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.32 }}
-        style={{ display: "flex", flexWrap: "wrap", gap: 6 }}
-      >
-        {SOCIALS.map((s) => {
-          const Icon = s.icon;
-          return (
-            <a
-              key={s.label}
-              href={s.href}
-              aria-label={s.label}
-              style={{
-                display: "flex", alignItems: "center", gap: 7,
-                padding: "8px 14px",
-                fontFamily: DS.font, fontSize: 9,
-                color: DS.text3, textDecoration: "none",
-                border: b, letterSpacing: "0.08em",
-                transition: "color 0.15s, border-color 0.15s",
+          <div
+            style={{
+              position: "relative",
+              width: 1,
+              height: 38,
+              background: DS.border2,
+              overflow: "hidden",
+            }}
+          >
+            <motion.span
+              animate={{ y: [-38, 38] }}
+              transition={{
+                duration: 1.6,
+                repeat: Infinity,
+                ease: "easeInOut",
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = DS.text; e.currentTarget.style.borderColor = DS.border2; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = DS.text3; e.currentTarget.style.borderColor = DS.border; }}
-            >
-              <Icon size={11} />
-              {s.label}
-            </a>
-          );
-        })}
+              style={{
+                position: "absolute",
+                left: 0,
+                width: 1,
+                height: 18,
+                background: DS.red,
+              }}
+            />
+          </div>
+        </div>
       </motion.div>
-    </motion.section>
+    </section>
   );
 }
